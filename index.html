@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echu Emmanuel Ogar — Frontend Software Engineer</title>
+    <meta name="description"
+        content="Echu Emmanuel Ogar's portfolio — Frontend Software Engineer specialising in fintech and internet banking platforms, based in Abuja, Nigeria.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Manrope:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- ========== LINK TO MAIN STYLESHEET ========== -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="#home" class="logo">Echu.</a>
+
+            <nav class="navbar" id="navbar">
+                <div class="navbar-top">
+                    <a href="#home" class="logo">Echu.</a>
+                    <button class="nav-close-btn" id="navClose" aria-label="Close menu">
+                        <ion-icon name="close-outline"></ion-icon>
+                    </button>
+                </div>
+                <ul class="navbar-list">
+                    <li><a href="#home" class="navbar-link" data-nav>Home</a></li>
+                    <li><a href="#about" class="navbar-link" data-nav>About</a></li>
+                    <li><a href="#projects" class="navbar-link" data-nav>Projects</a></li>
+                    <li><a href="#contact" class="navbar-link" data-nav>Contact</a></li>
+                </ul>
+                <div class="nav-contact">
+                    <a href="mailto:echuemmanuel918@gmail.com">echuemmanuel918@gmail.com</a>
+                    <a href="tel:+2349039386110">0903 938 6110</a>
+                </div>
+                <ul class="social-list">
+                    <li><a href="https://linkedin.com/in/echu-emmanuel-a7a659281" class="social-link" target="_blank"
+                            rel="noopener noreferrer" aria-label="LinkedIn"><ion-icon
+                                name="logo-linkedin"></ion-icon></a></li>
+                    <li><a href="mailto:echuemmanuel918@gmail.com" class="social-link" aria-label="Email"><ion-icon
+                                name="mail-outline"></ion-icon></a></li>
+                </ul>
+            </nav>
+
+            <div class="header-right">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
+                <button class="nav-open-btn" id="navOpen" aria-label="Open menu">
+                    <ion-icon name="menu-outline"></ion-icon>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div class="overlay" id="overlay"></div>
+
+    <main>
+
+        <!-- ========== HERO ========== -->
+        <section class="section hero" id="home">
+            <div class="container">
+
+                <div class="hero-img-wrap" data-reveal="left">
+                    <img src="assets/images/hero-banner.jpg" alt="Echu Emmanuel Ogar" loading="eager">
+                </div>
+
+                <div class="hero-content" data-reveal="right">
+                    <div class="hero-badge">
+                        <span class="hero-badge-dot"></span>
+                        Available for freelance
+                    </div>
+
+                    <h1 class="h1">Hello, I'm Echu</h1>
+
+                    <!-- Fixed-height typed line — NEVER shifts layout -->
+                    <div class="typed-line">
+                        <span id="typed"></span><span class="typed-cursor"></span>
+                    </div>
+
+                    <p class="section-text">
+                        A fintech-focused frontend software engineer based in Abuja, Nigeria.
+                        I build secure, reliable internet banking interfaces with React, TypeScript and Next.js.
+                    </p>
+
+                    <div class="btn-wrap">
+                        <a href="#projects" class="btn btn-primary">See My Work</a>
+                        <a href="#contact" class="btn btn-secondary">Let's Talk</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========== STATS ==========-->
+        <section class="stats" id="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-num"><span class="count" data-to="4">0</span><span class="acc">+</span></div>
+                        <div class="stat-lbl">Years Experience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num"><span class="count" data-to="5">0</span></div>
+                        <div class="stat-lbl">Banking Platforms Built</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num"><span class="count" data-to="3">0</span></div>
+                        <div class="stat-lbl">Companies Worked With</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num"><span class="count" data-to="5">0</span></div>
+                        <div class="stat-lbl">Core Technologies</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section about" id="about">
+            <div class="container">
+
+                <div class="about-wrap">
+                    <div data-reveal="left">
+                        <p class="eyebrow">About Me</p>
+                        <h2 class="h2 section-title">What I Do</h2>
+                        <p class="section-text" style="margin-block-end:16px">
+                            I'm a Frontend Software Engineer at Aggregate Business Solutions, where I build internet
+                            banking platforms: personal, business, admin, merchant and agency banking systems.
+                            I turn complex financial workflows into clear, dependable interfaces.
+                        </p>
+                        <p class="section-text" style="margin-block-end:28px">
+                            Before this, I worked as a Frontend Developer at Advanztek Limited (2023–2025) and as a
+                            Software Development Intern at Centrifuge Group Limited (2022–2023). I hold a Certificate
+                            in Web Development from Rework Academy and a Bachelor's degree from the Federal University
+                            of Agriculture, Makurdi.
+                        </p>
+                        <p class="skills-label">Tools &amp; Skills</p>
+                        <div class="tags">
+                            <span class="tag">React</span>
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">RTK Query</span>
+                            <span class="tag">Tailwind CSS</span>
+                            <span class="tag">Next.js</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">HTML &amp; CSS</span>
+                        </div>
+                    </div>
+                    <div data-reveal="right">
+                        <img src="./assets/images/hero-banner.jpg" alt="Echu Emmanuel Ogar" class="about-photo">
+                    </div>
+                </div>
+
+                <ul class="grid-list">
+                    <li data-reveal="bottom">
+                        <div class="service-card">
+                            <div class="svc-icon"><img src="./assets/images/icon-1.svg" alt="" aria-hidden="true"></div>
+                            <h3 class="h4">Internet Banking UIs</h3>
+                            <p>Personal, business, merchant and agency banking interfaces built for clarity, security
+                                and everyday use.</p>
+                        </div>
+                    </li>
+                    <li data-reveal="bottom" data-reveal-delay="0.1s">
+                        <div class="service-card">
+                            <div class="svc-icon"><img src="./assets/images/icon-2.svg" alt="" aria-hidden="true"></div>
+                            <h3 class="h4">Admin Dashboards</h3>
+                            <p>Next.js and Tailwind dashboards that give operations teams control over complex banking
+                                platforms.</p>
+                        </div>
+                    </li>
+                    <li data-reveal="bottom" data-reveal-delay="0.2s">
+                        <div class="service-card">
+                            <div class="svc-icon"><img src="./assets/images/icon-3.svg" alt="" aria-hidden="true"></div>
+                            <h3 class="h4">Data &amp; State Management</h3>
+                            <p>Typed, maintainable data layers with TypeScript and RTK Query for forms, transfers and
+                                validation flows.</p>
+                        </div>
+                    </li>
+                    <li data-reveal="bottom" data-reveal-delay="0.3s">
+                        <div class="service-card">
+                            <div class="svc-icon"><img src="./assets/images/icon-4.svg" alt="" aria-hidden="true"></div>
+                            <h3 class="h4">Freelance Websites</h3>
+                            <p>Responsive websites for clients, built with the same care I bring to production banking
+                                software.</p>
+                        </div>
+                    </li>
+                </ul>
+
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="section project" id="projects">
+            <div class="container">
+
+                <div class="proj-header" data-reveal="top">
+                    <div class="proj-header-inner">
+                        <div>
+                            <p class="eyebrow">Portfolio</p>
+                            <h2 class="h2 section-title">Latest Projects</h2>
+                            <p class="section-text">A selection of the platforms and features I've worked on.</p>
+                        </div>
+                        <a href="https://linkedin.com/in/echu-emmanuel-a7a659281" class="btn btn-secondary"
+                            style="flex-shrink:0" target="_blank" rel="noopener noreferrer">View LinkedIn</a>
+                    </div>
+                </div>
+
+                <ul class="grid-list">
+                    <li data-reveal="bottom">
+                        <div class="project-card">
+                            <div class="card-content">
+                                <p class="card-tag" style="color:#a07cc5">Admin Dashboard</p>
+                                <h3 class="h3 card-title">Agency Banking Admin Dashboard</h3>
+                                <p class="card-text">A Next.js and Tailwind CSS admin dashboard for the Bank of
+                                    Agriculture agency banking platform.</p>
+                                <a href="#contact" class="card-link" style="color:#a07cc5">
+                                    Ask About It <ion-icon name="arrow-forward-outline"></ion-icon>
+                                </a>
+                            </div>
+                            <div class="card-banner">
+                                <img src="./assets/images/project-1.png" alt="Agency Banking Admin Dashboard"
+                                    loading="lazy">
+                            </div>
+                        </div>
+                    </li>
+                    <li data-reveal="bottom" data-reveal-delay="0.1s">
+                        <div class="project-card">
+                            <div class="card-content">
+                                <p class="card-tag" style="color:#3f78e0">Internet Banking</p>
+                                <h3 class="h3 card-title">Business Internet Banking</h3>
+                                <p class="card-text">A business internet banking frontend covering new features,
+                                    bulk transfers, transaction limits, bug fixes and build optimisation.</p>
+                                <a href="#contact" class="card-link" style="color:#3f78e0">
+                                    Ask About It <ion-icon name="arrow-forward-outline"></ion-icon>
+                                </a>
+                            </div>
+                            <div class="card-banner">
+                                <img src="./assets/images/project-2.png" alt="Business Internet Banking" loading="lazy">
+                            </div>
+                        </div>
+                    </li>
+                    <li data-reveal="bottom">
+                        <div class="project-card">
+                            <div class="card-content">
+                                <p class="card-tag" style="color:#7cb798">Internet Banking</p>
+                                <h3 class="h3 card-title">Personal Banking Registration</h3>
+                                <p class="card-text">A personal banking registration flow with state and branch
+                                    dropdowns powered by an operational-states endpoint.</p>
+                                <a href="#contact" class="card-link" style="color:#7cb798">
+                                    Ask About It <ion-icon name="arrow-forward-outline"></ion-icon>
+                                </a>
+                            </div>
+                            <div class="card-banner">
+                                <img src="./assets/images/project-3.png" alt="Personal Banking Registration"
+                                    loading="lazy">
+                            </div>
+                        </div>
+                    </li>
+                    <li data-reveal="bottom" data-reveal-delay="0.1s">
+                        <div class="project-card">
+                            <div class="card-content">
+                                <p class="card-tag" style="color:#d16b86">Freelance</p>
+                                <h3 class="h3 card-title">Client Website</h3>
+                                <p class="card-text">A website built for a client as freelance work, live at
+                                    samloridenec.com.ng.</p>
+                                <a href="https://samloridenec.com.ng" class="card-link" style="color:#d16b86"
+                                    target="_blank" rel="noopener noreferrer">
+                                    Visit Site <ion-icon name="arrow-forward-outline"></ion-icon>
+                                </a>
+                            </div>
+                            <div class="card-banner">
+                                <img src="./assets/images/project-4.png" alt="Client website" loading="lazy">
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section contact" id="contact">
+            <div class="container">
+                <div class="contact-card">
+
+                    <div data-reveal="left">
+                        <div class="contact-icon">
+                            <ion-icon name="mail-outline"></ion-icon>
+                        </div>
+                        <p class="eyebrow">Get In Touch</p>
+                        <h2 class="h2 section-title">Like what you see?<br>Let's build something.</h2>
+                        <p class="section-text">
+                            Whether it's a quick question, a freelance project or a full-time opportunity,
+                            my inbox is open. You can also reach me directly at
+                            <a href="mailto:echuemmanuel918@gmail.com">echuemmanuel918@gmail.com</a>
+                            or on <a href="tel:+2349039386110">0903 938 6110</a>.
+                        </p>
+                    </div>
+
+                    <div data-reveal="right">
+                        <form id="contactForm" name="contact" method="POST" data-netlify="true"
+                            netlify-honeypot="bot-field" novalidate>
+
+                            <input type="hidden" name="form-name" value="contact">
+                            <p hidden>
+                                <label>Don't fill this out: <input name="bot-field"></label>
+                            </p>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="text" id="fName" name="name" placeholder="Your name *" class="input"
+                                        autocomplete="name">
+                                    <p class="err-msg" id="errName">Please enter your name.</p>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" id="fEmail" name="email" placeholder="Email address *"
+                                        class="input" autocomplete="email">
+                                    <p class="err-msg" id="errEmail">Please enter a valid email.</p>
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-block-end:20px">
+                                <textarea id="fMsg" name="message" placeholder="Tell me about your project *"
+                                    class="input"></textarea>
+                                <p class="err-msg" id="errMsg">Please write a message.</p>
+                            </div>
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <ion-icon name="send-outline"></ion-icon> Send Message
+                            </button>
+                        </form>
+                        <div class="form-success" id="formOk">
+                            <ion-icon name="checkmark-circle-outline"></ion-icon>
+                            <p><strong>Message sent!</strong><br>Thanks for reaching out. I'll be in touch soon.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <p>© 2026 Echu Emmanuel Ogar. Designed &amp; built with care.</p>
+                <ul class="social-list">
+                    <li><a href="https://linkedin.com/in/echu-emmanuel-a7a659281" class="social-link" target="_blank"
+                            rel="noopener noreferrer" aria-label="LinkedIn"><ion-icon
+                                name="logo-linkedin"></ion-icon></a></li>
+                    <li><a href="mailto:echuemmanuel918@gmail.com" class="social-link" aria-label="Email"><ion-icon
+                                name="mail-outline"></ion-icon></a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    <!-- ========== LINK TO MAIN JAVASCRIPT ========== -->
+    <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>

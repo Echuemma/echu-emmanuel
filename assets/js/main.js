@@ -1,0 +1,179 @@
+"use strict";
+
+/* ── Shortcuts ── */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+
+/* ── Dark Mode ── */
+const html = document.documentElement;
+const tBtn = $("#themeToggle");
+const saved = localStorage.getItem("echu-theme") || "light";
+html.dataset.theme = saved;
+tBtn.setAttribute("aria-checked", saved === "dark");
+tBtn.addEventListener("click", () => {
+  const next = html.dataset.theme === "dark" ? "light" : "dark";
+  html.dataset.theme = next;
+  localStorage.setItem("echu-theme", next);
+});
+
+/* ── Mobile Nav ── */
+const navbar = $("#navbar");
+const overlay = $("#overlay");
+const openNav = () => {
+  navbar.classList.add("active");
+  overlay.classList.add("active");
+  document.body.classList.add("no-scroll");
+};
+const closeNav = () => {
+  navbar.classList.remove("active");
+  overlay.classList.remove("active");
+  document.body.classList.remove("no-scroll");
+};
+$("#navOpen").addEventListener("click", openNav);
+$("#navClose").addEventListener("click", closeNav);
+overlay.addEventListener("click", closeNav);
+$$("[data-nav]").forEach((l) => l.addEventListener("click", closeNav));
+
+/* ── Sticky header ── */
+const header = $("#header");
+window.addEventListener(
+  "scroll",
+  () => header.classList.toggle("scrolled", scrollY > 60),
+  { passive: true },
+);
+
+/* ── Active nav link ── */
+const sections = $$("section[id]");
+const navLinks = $$("[data-nav]");
+const secObs = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting)
+        navLinks.forEach((l) =>
+          l.classList.toggle(
+            "active-link",
+            l.getAttribute("href") === "#" + e.target.id,
+          ),
+        );
+    });
+  },
+  { threshold: 0.4 },
+);
+sections.forEach((s) => secObs.observe(s));
+
+/* ── Scroll Reveal ── */
+$$("[data-reveal-delay]").forEach(
+  (el) => (el.style.transitionDelay = el.dataset.revealDelay),
+);
+const revObs = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("revealed");
+        revObs.unobserve(e.target);
+      }
+    });
+  },
+  { threshold: 0.1 },
+);
+$$("[data-reveal]").forEach((el) => revObs.observe(el));
+
+/* ── Typed text ── */
+const phrases = [
+  "Frontend Engineer.",
+  "React Developer.",
+  "Fintech UI Builder.",
+  "Problem Solver.",
+];
+const typedEl = $("#typed");
+let pi = 0,
+  ci = 0,
+  deleting = false;
+function type() {
+  const word = phrases[pi];
+  typedEl.textContent = deleting ? word.slice(0, ci--) : word.slice(0, ci++);
+  let delay = deleting ? 50 : 90;
+  if (!deleting && ci > word.length) {
+    delay = 1800;
+    deleting = true;
+  } else if (deleting && ci < 0) {
+    deleting = false;
+    pi = (pi + 1) % phrases.length;
+    ci = 0;
+    delay = 400;
+  }
+  setTimeout(type, delay);
+}
+setTimeout(type, 800);
+
+/* ── Counter animation ── */
+let counted = false;
+const countObs = new IntersectionObserver(
+  (entries) => {
+    if (!entries[0].isIntersecting || counted) return;
+    counted = true;
+    $$(".count").forEach((el) => {
+      const target = +el.dataset.to,
+        dur = 1500,
+        step = target / (dur / 16);
+      let cur = 0;
+      const tick = () => {
+        cur = Math.min(cur + step, target);
+        el.textContent = Math.floor(cur);
+        if (cur < target) requestAnimationFrame(tick);
+      };
+      tick();
+    });
+  },
+  { threshold: 0.5 },
+);
+const statsEl = $("#stats");
+if (statsEl) countObs.observe(statsEl);
+
+/* ── Contact form (Netlify Forms) ── */
+const form = $("#contactForm");
+const setErr = (id, errId, bad) => {
+  $("#" + id).classList.toggle("err", bad);
+  $("#" + errId).classList.toggle("show", bad);
+};
+const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+[
+  ["fName", "errName"],
+  ["fEmail", "errEmail"],
+  ["fMsg", "errMsg"],
+].forEach(([f, e]) =>
+  $("#" + f).addEventListener("input", () => setErr(f, e, false)),
+);
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("#fName").value.trim(),
+    email = $("#fEmail").value.trim(),
+    msg = $("#fMsg").value.trim();
+  setErr("fName", "errName", !name);
+  setErr("fEmail", "errEmail", !validEmail(email));
+  setErr("fMsg", "errMsg", !msg);
+  if (!name || !validEmail(email) || !msg) return;
+
+  const btn = $("#submitBtn");
+  const originalBtn = btn.innerHTML; // keeps the send icon so we can restore it on failure
+  btn.textContent = "Sending…";
+  btn.disabled = true;
+
+  fetch("/", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams(new FormData(form)).toString(),
+  })
+    .then((res) => {
+      if (!res.ok) throw new Error("Submission failed");
+      form.style.display = "none";
+      $("#formOk").classList.add("show");
+    })
+    .catch(() => {
+      btn.innerHTML = originalBtn;
+      btn.disabled = false;
+      alert(
+        "Something went wrong. Please email me directly at echuemmanuel918@gmail.com",
+      );
+    });
+});
