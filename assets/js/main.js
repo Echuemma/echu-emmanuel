@@ -62,21 +62,26 @@ const secObs = new IntersectionObserver(
 sections.forEach((s) => secObs.observe(s));
 
 /* ── Scroll Reveal ── */
-$$("[data-reveal-delay]").forEach(
+$$('[data-reveal-delay]').forEach(
   (el) => (el.style.transitionDelay = el.dataset.revealDelay),
 );
-const revObs = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add("revealed");
-        revObs.unobserve(e.target);
-      }
-    });
-  },
-  { threshold: 0.1 },
-);
-$$("[data-reveal]").forEach((el) => revObs.observe(el));
+if ("IntersectionObserver" in window) {
+  const revObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("revealed");
+          revObs.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0.1 },
+  );
+  $$("[data-reveal]").forEach((el) => {
+    el.classList.add("reveal-pending");
+    revObs.observe(el);
+  });
+}
 
 /* ── Typed text ── */
 const phrases = [
