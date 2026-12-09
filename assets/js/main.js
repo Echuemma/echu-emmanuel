@@ -111,6 +111,19 @@ function type() {
 }
 setTimeout(type, 800);
 
+/* Expandable project descriptions */
+$$("[data-description-toggle]").forEach((button) => {
+  const details = document.getElementById(button.getAttribute("aria-controls"));
+  if (!details) return;
+
+  button.addEventListener("click", () => {
+    const expanded = button.getAttribute("aria-expanded") !== "true";
+    button.setAttribute("aria-expanded", String(expanded));
+    details.classList.toggle("is-collapsed", !expanded);
+    button.textContent = expanded ? "Show less..." : "Read more...";
+  });
+});
+
 /* ── Counter animation ── */
 let counted = false;
 const countObs = new IntersectionObserver(

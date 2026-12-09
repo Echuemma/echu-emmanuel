@@ -100,7 +100,8 @@ ion-icon {
 html {
     font-family: var(--ff-b);
     font-size: 10px;
-    scroll-behavior: smooth
+    scroll-behavior: smooth;
+    overflow-x: clip
 }
 
 body {
@@ -164,6 +165,7 @@ body.no-scroll {
 /* ── UTILS ── */
 .container {
     width: 100%;
+    min-width: 0;
     padding-inline: 20px;
     margin-inline: auto
 }
@@ -187,7 +189,8 @@ body.no-scroll {
 
 .section-text {
     font-size: 1.7rem;
-    color: var(--txt-body)
+    color: var(--txt-body);
+    overflow-wrap: anywhere
 }
 
 .w-100 {
@@ -561,7 +564,8 @@ body.no-scroll {
 .hero-img-wrap img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center;
     display: block;
 }
 
@@ -689,6 +693,16 @@ body.no-scroll {
         align-items: center;
         row-gap: 6px;
     }
+}
+
+.stats-grid > *,
+.grid-list > li,
+.about-wrap > *,
+.highlight-list li > *,
+.contact-card > *,
+.project-card,
+.card-content {
+    min-width: 0;
 }
 
 .stat-num {
@@ -900,7 +914,45 @@ body.no-scroll {
 .card-text {
     font-size: 1.5rem;
     color: var(--txt-body);
-    margin-block-end: 18px
+    margin-block-end: 18px;
+    overflow-wrap: anywhere
+}
+
+.project-details.is-collapsed .card-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+
+.project-details.is-collapsed .project-tech {
+    display: none;
+}
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block-start: 4px;
+}
+
+.description-toggle {
+    display: inline-flex;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-size: 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.description-toggle:hover {
+    text-decoration: underline;
 }
 
 .card-link {
@@ -931,7 +983,7 @@ body.no-scroll {
 .card-banner img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center;
     display: block;
     transition: transform .5s var(--ease)

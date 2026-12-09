@@ -253,15 +253,20 @@
                             <div class="card-content">
                                 <p class="card-tag" style="color:#be6882">E-commerce</p>
                                 <h3 class="h3 card-title">Horizon Storefront</h3>
-                                <p class="card-text">A beauty storefront for hair, nail and accessory shopping, with search, promotions, product details, persistent cart and wishlist, appointments, loyalty, accounts and a customer gallery. Responsive navigation and motion bring its blush-toned editorial brand to life.</p>
+                                <div class="project-details is-collapsed" id="horizon-details">
+                                    <p class="card-text card-description">A beauty storefront for hair, nail and accessory shopping, with search, promotions, product details, persistent cart and wishlist, appointments, loyalty, accounts and a customer gallery. Responsive navigation and motion bring its blush-toned editorial brand to life.</p>
                                 <!-- <p class="card-text"><strong>My contribution:</strong> Built a responsive branded footer with shop and explore links, social and contact details, payment badges and newsletter signup. Fixed wishlist hydration so saved items load after product cards mount without a server/client markup mismatch.</p> -->
-                                <p class="card-text"><strong>Tech:</strong> Next.js, React, TypeScript, Tailwind CSS,
-                                    Zustand, Framer Motion, Radix UI and Lucide. <em>Newsletter signup is front-end
-                                        only.</em></p>
-                                <a href="https://onlinestorefrontier.netlify.app/" class="card-link"
-                                    style="color:#be6882" target="_blank" rel="noopener noreferrer">
-                                    Visit Storefront <ion-icon name="arrow-forward-outline"></ion-icon>
-                                </a>
+                                    <p class="card-text project-tech"><strong>Tech:</strong> Next.js, React, TypeScript, Tailwind CSS,
+                                        Zustand, Framer Motion, Radix UI and Lucide. <em>Newsletter signup is front-end
+                                            only.</em></p>
+                                </div>
+                                <div class="card-actions">
+                                    <button class="description-toggle" type="button" data-description-toggle aria-controls="horizon-details" aria-expanded="false">Read more</button>
+                                    <a href="https://onlinestorefrontier.netlify.app/" class="card-link"
+                                        style="color:#be6882" target="_blank" rel="noopener noreferrer">
+                                        Visit Site <ion-icon name="arrow-forward-outline"></ion-icon>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </li>
@@ -273,11 +278,17 @@
                             <div class="card-content">
                                 <p class="card-tag" style="color:#2563eb">Corporate Website</p>
                                 <h3 class="h3 card-title">Advanztek</h3>
-                                <p class="card-text">A responsive corporate website built for Advanztek, presenting the company's services in a clear, polished experience.</p>
-                                <a href="https://www.advanztek.com/" class="card-link" style="color:#2563eb"
-                                    target="_blank" rel="noopener noreferrer">
-                                    Visit Site <ion-icon name="arrow-forward-outline"></ion-icon>
-                                </a>
+                                <div class="project-details is-collapsed" id="advanztek-details">
+                                    <p class="card-text card-description">A responsive corporate website for Advanztek, presenting the company's brand, services and business information in a polished layout. The experience makes company content easy to explore across desktop and mobile, with clear navigation and a consistent visual style.</p>
+                                    <p class="card-text project-tech"><strong>Tech:</strong> Next.js, React, TypeScript, Material UI (MUI) and Redux.</p>
+                                </div>
+                                <div class="card-actions">
+                                    <button class="description-toggle" type="button" data-description-toggle aria-controls="advanztek-details" aria-expanded="false">Read more</button>
+                                    <a href="https://www.advanztek.com/" class="card-link" style="color:#2563eb"
+                                        target="_blank" rel="noopener noreferrer">
+                                        Visit Site <ion-icon name="arrow-forward-outline"></ion-icon>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </li>
@@ -290,12 +301,17 @@
                             <div class="card-content">
                                 <p class="card-tag" style="color:#2563eb">Admin Dashboard</p>
                                 <h3 class="h3 card-title">Agency Banking Admin Dashboard</h3>
-                                <p class="card-text">A responsive operations portal for agency banking teams, bringing onboarding, KYC, account and transaction management, complaints, reporting and user administration into one workspace. Includes approval workflows, authority-based access, MFA and session security.</p>
-                                <p class="card-text"><strong>Tech:</strong> React 18, TypeScript 5, Vite 5, React Router 6, Redux Toolkit, RTK Query, Tailwind CSS 3 and Material UI 5.</p>
-                                <a href="https://stagingmfbibankingadmin.aggregatebusiness.net/" class="card-link"
-                                    style="color:#2563eb">
-                                    Ask About It <ion-icon name="arrow-forward-outline"></ion-icon>
-                                </a>
+                                <div class="project-details is-collapsed" id="admin-details">
+                                    <p class="card-text card-description">A responsive operations portal for agency banking teams, bringing onboarding, KYC, account and transaction management, complaints, reporting and user administration into one workspace. Includes approval workflows, authority-based access, MFA and session security.</p>
+                                    <p class="card-text project-tech"><strong>Tech:</strong> React 18, TypeScript 5, Vite 5, React Router 6, Redux Toolkit, RTK Query, Tailwind CSS 3 and Material UI 5.</p>
+                                </div>
+                                <div class="card-actions">
+                                    <button class="description-toggle" type="button" data-description-toggle aria-controls="admin-details" aria-expanded="false">Read more</button>
+                                    <a href="https://stagingmfbibankingadmin.aggregatebusiness.net/" class="card-link"
+                                        style="color:#2563eb">
+                                        Visit Site <ion-icon name="arrow-forward-outline"></ion-icon>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </li>
@@ -307,12 +323,17 @@
                             <div class="card-content">
                                 <p class="card-tag" style="color:#2563eb">Internet Banking</p>
                                 <h3 class="h3 card-title">Business Internet Banking</h3>
-                                <p class="card-text">A multi-tenant business banking platform for onboarding, transfers, bulk and scheduled payments, accounts, transaction limits, approvals and support. I implemented bulk-transfer and transaction-limit workflows, face-liveness verification, secure sessions, idempotent payments and real-time approval updates.</p>
-                                <p class="card-text"><strong>Tech:</strong> React 18, TypeScript, Vite, React Router, Redux Toolkit, RTK Query, Tailwind CSS, Radix UI, AWS Amplify, Rekognition Face Liveness and WebSocket.</p>
-                                <a href="https://fullrangeibankingbusiness.aggregatebusiness.net/" class="card-link"
-                                    style="color:#2563eb">
-                                    Ask About It <ion-icon name="arrow-forward-outline"></ion-icon>
-                                </a>
+                                <div class="project-details is-collapsed" id="business-details">
+                                    <p class="card-text card-description">A multi-tenant business banking platform for onboarding, transfers, bulk and scheduled payments, accounts, transaction limits, approvals and support. I implemented bulk-transfer and transaction-limit workflows, face-liveness verification, secure sessions, idempotent payments and real-time approval updates.</p>
+                                    <p class="card-text project-tech"><strong>Tech:</strong> React 18, TypeScript, Vite, React Router, Redux Toolkit, RTK Query, Tailwind CSS, Radix UI, AWS Amplify, Rekognition Face Liveness and WebSocket.</p>
+                                </div>
+                                <div class="card-actions">
+                                    <button class="description-toggle" type="button" data-description-toggle aria-controls="business-details" aria-expanded="false">Read more</button>
+                                    <a href="https://fullrangeibankingbusiness.aggregatebusiness.net/" class="card-link"
+                                        style="color:#2563eb">
+                                        Visit Site <ion-icon name="arrow-forward-outline"></ion-icon>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </li>
@@ -325,16 +346,21 @@
                             <div class="card-content">
                                 <p class="card-tag" style="color:#2563eb">Internet Banking</p>
                                 <h3 class="h3 card-title">Personal Banking Registration</h3>
-                                <p class="card-text">A multi-tenant internet banking platform with secure onboarding,
-                                    2FA and KYC, transfers and bill payments, card and beneficiary management, scheduled
-                                    payments, transaction history and customer support. Includes AWS Rekognition Face
-                                    Liveness, session protection, idempotency controls and tenant-specific branding.</p>
-                                <p class="card-text"><strong>Tech:</strong> React 18, TypeScript, Vite, Tailwind CSS,
-                                    Redux Toolkit, RTK Query, AWS Amplify and AWS Rekognition Face Liveness.</p>
-                                <a href="https://fullrangeibanking.aggregatebusiness.net/" class="card-link"
-                                    style="color:#2563eb">
-                                    Ask About It <ion-icon name="arrow-forward-outline"></ion-icon>
-                                </a>
+                                <div class="project-details is-collapsed" id="personal-details">
+                                    <p class="card-text card-description">A multi-tenant internet banking platform with secure onboarding,
+                                        2FA and KYC, transfers and bill payments, card and beneficiary management, scheduled
+                                        payments, transaction history and customer support. Includes AWS Rekognition Face
+                                        Liveness, session protection, idempotency controls and tenant-specific branding.</p>
+                                    <p class="card-text project-tech"><strong>Tech:</strong> React 18, TypeScript, Vite, Tailwind CSS,
+                                        Redux Toolkit, RTK Query, AWS Amplify and AWS Rekognition Face Liveness.</p>
+                                </div>
+                                <div class="card-actions">
+                                    <button class="description-toggle" type="button" data-description-toggle aria-controls="personal-details" aria-expanded="false">Read more</button>
+                                    <a href="https://fullrangeibanking.aggregatebusiness.net/" class="card-link"
+                                        style="color:#2563eb">
+                                        Visit Site <ion-icon name="arrow-forward-outline"></ion-icon>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </li>
