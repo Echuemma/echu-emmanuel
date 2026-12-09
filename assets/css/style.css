@@ -391,6 +391,15 @@ body.no-scroll {
     display: none;
 }
 
+.live-clock.is-digital .clock-icon,
+.live-clock:not(.is-digital) time {
+    display: none;
+}
+
+.live-clock.is-digital time {
+    display: block;
+}
+
 .clock-hour-hand {
     stroke-width: 2.3;
 }

@@ -38,7 +38,6 @@ function updateClock() {
   clockDisplay.textContent = digitalTime;
   clockDisplay.dateTime = now.toISOString();
   clockButton.classList.toggle("is-digital", clockDigital);
-  clockButton.title = clockDigital ? "Show clock face" : "Show digital time";
   clockButton.setAttribute(
     "aria-label",
     clockDigital
