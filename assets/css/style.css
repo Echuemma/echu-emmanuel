@@ -561,7 +561,7 @@ body.no-scroll {
 .hero-img-wrap img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
 }
 
@@ -922,7 +922,7 @@ body.no-scroll {
 
 .card-banner {
     overflow: hidden;
-    aspect-ratio: 16/9;
+    aspect-ratio: 2.3/1;
     display: grid;
     place-items: center;
     background: var(--surface)

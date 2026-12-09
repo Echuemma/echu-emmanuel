@@ -87,7 +87,7 @@ if ("IntersectionObserver" in window) {
 const phrases = [
   "Frontend Engineer.",
   "React Developer.",
-  "Fintech UI Builder.",
+  "Product UI Builder.",
   "Problem Solver.",
 ];
 const typedEl = $("#typed");
