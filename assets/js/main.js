@@ -23,11 +23,13 @@ const openNav = () => {
   navbar.classList.add("active");
   overlay.classList.add("active");
   document.body.classList.add("no-scroll");
+  $("#navOpen").setAttribute("aria-expanded", "true");
 };
 const closeNav = () => {
   navbar.classList.remove("active");
   overlay.classList.remove("active");
   document.body.classList.remove("no-scroll");
+  $("#navOpen").setAttribute("aria-expanded", "false");
 };
 $("#navOpen").addEventListener("click", openNav);
 $("#navClose").addEventListener("click", closeNav);
@@ -120,7 +122,7 @@ $$("[data-description-toggle]").forEach((button) => {
     const expanded = button.getAttribute("aria-expanded") !== "true";
     button.setAttribute("aria-expanded", String(expanded));
     details.classList.toggle("is-collapsed", !expanded);
-    button.textContent = expanded ? "Show less..." : "Read more...";
+    button.textContent = expanded ? "Show less" : "Read more";
   });
 });
 
@@ -155,13 +157,18 @@ const setErr = (id, errId, bad) => {
   $("#" + errId).classList.toggle("show", bad);
 };
 const validEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const formError = $("#formError");
+const formErrorMessage = $("#formErrorMessage");
 [
   ["fName", "errName"],
   ["fEmail", "errEmail"],
   ["fMsg", "errMsg"],
-].forEach(([f, e]) =>
-  $("#" + f).addEventListener("input", () => setErr(f, e, false)),
-);
+].forEach(([f, e]) => {
+  $("#" + f).addEventListener("input", () => {
+    setErr(f, e, false);
+    formError.classList.remove("show");
+  });
+});
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   const name = $("#fName").value.trim(),
@@ -171,6 +178,14 @@ form.addEventListener("submit", (e) => {
   setErr("fEmail", "errEmail", !validEmail(email));
   setErr("fMsg", "errMsg", !msg);
   if (!name || !validEmail(email) || !msg) return;
+
+  formError.classList.remove("show");
+  if (["localhost", "127.0.0.1"].includes(window.location.hostname)) {
+    formErrorMessage.textContent =
+      "Local preview: Netlify Forms only accepts submissions on the published site. Please ";
+    formError.classList.add("show");
+    return;
+  }
 
   const btn = $("#submitBtn");
   const originalBtn = btn.innerHTML; // keeps the send icon so we can restore it on failure
@@ -190,8 +205,8 @@ form.addEventListener("submit", (e) => {
     .catch(() => {
       btn.innerHTML = originalBtn;
       btn.disabled = false;
-      alert(
-        "Something went wrong. Please email me directly at echuemmanuel918@gmail.com",
-      );
+      formErrorMessage.textContent =
+        "We couldn't send your message. Please try again, or ";
+      formError.classList.add("show");
     });
 });

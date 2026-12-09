@@ -1,45 +1,26 @@
-# Julia — Freelance UI Designer Portfolio Template
+# Echu Emmanuel Ogar — Frontend Engineer Portfolio
 
-A clean, modern portfolio template originally designed for a freelance UI designer persona. Built with plain HTML, CSS, and JavaScript — no frameworks, no build tools, no dependencies. Clone it and go.
+A responsive, single-page portfolio presenting Echu's frontend work across fintech, e-commerce, and corporate websites.
 
-🔗 **Live Demo:** [https://juliaa-portfolio.pages.dev/]
+## Portfolio sections
 
-## Features
+- Introduction, availability, and experience highlights
+- About, service areas, and grouped tools and skills
+- Project cards with previews, summaries, technology stacks, and live links
+- Contact form and direct email and phone links
+- Responsive navigation and light/dark themes
 
-- Hero section with animated role text
-- About section with skills/tools tags
-- Services grid (Web Design, Mobile Design, Development, SEO)
-- Projects/portfolio grid with image previews
-- Contact form section
-- Dark/Light theme toggle (CSS custom properties)
-- Fully responsive layout
-- Zero dependencies — just open `index.html`
-
-## Tech Stack
+## Built with
 
 - HTML5
-- CSS3 (Custom Properties for theming)
+- CSS3 with custom properties and responsive layouts
 - Vanilla JavaScript
+- Ionicons
 
-## Getting Started
+## Run locally
 
-1. Clone the repo
-```bash
-   git clone https://github.com/makhalimahoward/julia-portfolio.git
-```
-2. Open `index.html` in your browser. That's it — no build step required.
+Open `index.html` directly, or serve the folder with a local static server. The contact form uses Netlify Forms and can only submit when deployed to a Netlify site; local previews show an email fallback.
 
-## Customizing
+## Project assets
 
-- Replace the name, role text, and bio in the Hero and About sections inside `index.html`
-- Swap out images in the `assets` folder with your own
-- Update the Projects section with links to your own work
-- Edit the color variables at the top of the CSS file to change the theme
-
-## Usage
-
-Free to use for personal or commercial portfolios. Fork it, strip it down, rebuild it — make it yours. No attribution required, but a star ⭐ on the repo is always appreciated.
-
-## License
-
-MIT — do whatever you want with it.
+Styles are in `assets/css/style.css`, interactions are in `assets/js/main.js`, and images and icons are in `assets/images/`.

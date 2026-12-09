@@ -52,8 +52,10 @@
             </nav>
 
             <div class="header-right">
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"></button>
-                <button class="nav-open-btn" id="navOpen" aria-label="Open menu">
+                <button class="theme-toggle" id="themeToggle" role="switch" aria-checked="false"
+                    aria-label="Toggle dark mode"></button>
+                <button class="nav-open-btn" id="navOpen" aria-label="Open menu" aria-controls="navbar"
+                    aria-expanded="false">
                     <ion-icon name="menu-outline"></ion-icon>
                 </button>
             </div>
@@ -87,12 +89,15 @@
                     <p class="section-text">
                         A frontend software engineer based in Abuja, Nigeria, building responsive products across
                         fintech, e-commerce and corporate web. I bring experience with secure workflows, storefronts,
-                        dashboards and API-driven interfaces, and I’m open to opportunities across SaaS and other industries.
+                        dashboards and API-driven interfaces, and I’m open to opportunities across SaaS and other
+                        industries.
                     </p>
 
                     <div class="btn-wrap">
                         <a href="#projects" class="btn btn-primary">See My Work</a>
                         <a href="#contact" class="btn btn-secondary">Let's Talk</a>
+                        <a href="assets/resume/Echu%20Emmanuel%20Ogar%20%E2%80%94%20CV.pdf"
+                            class="btn btn-secondary" download="Echu-Emmanuel-Ogar-CV.pdf">Download CV</a>
                     </div>
                 </div>
 
@@ -116,8 +121,8 @@
                         <div class="stat-lbl">Companies Worked With</div>
                     </div>
                     <div class="stat-item">
-                        <div class="stat-num"><span class="count" data-to="5">0</span></div>
-                        <div class="stat-lbl">Core Technologies</div>
+                        <div class="stat-num"><span class="count" data-to="27">0</span></div>
+                        <div class="stat-lbl">Tools &amp; Technologies</div>
                     </div>
                 </div>
             </div>
@@ -133,7 +138,8 @@
                         <h2 class="h2 section-title">What I Do</h2>
                         <p class="section-text" style="margin-block-end:16px">
                             I'm a frontend software engineer based in Abuja, Nigeria, building responsive web products
-                            across fintech, e-commerce and corporate spaces. My work ranges from secure banking workflows
+                            across fintech, e-commerce and corporate spaces. My work ranges from secure banking
+                            workflows
                             and operations dashboards to customer-facing storefronts. I focus on making complex tasks
                             clear and easy to complete.
                         </p>
@@ -146,16 +152,6 @@
                             I improve live applications and build responsive websites for clients. I'm open to projects
                             and roles across fintech, e-commerce, SaaS and corporate web.
                         </p>
-                        <p class="skills-label">Tools &amp; Skills</p>
-                        <div class="tags">
-                            <span class="tag">React</span>
-                            <span class="tag">TypeScript</span>
-                            <span class="tag">RTK Query</span>
-                            <span class="tag">Tailwind CSS</span>
-                            <span class="tag">Next.js</span>
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">HTML &amp; CSS</span>
-                        </div>
                     </div>
                     <div class="about-highlights" data-reveal="right">
                         <p class="eyebrow">My approach</p>
@@ -187,6 +183,54 @@
                                 </div>
                             </li>
                         </ul>
+                    </div>
+                </div>
+
+                <div class="skills-panel" data-reveal="bottom">
+                    <h3 class="h3 section-title">Tools &amp; Skills</h3>
+                    <div class="skill-groups">
+                        <div class="skill-group">
+                            <p class="skill-group-title">Frontend &amp; UI</p>
+                            <div class="tags">
+                                <span class="tag">React</span>
+                                <span class="tag">Next.js</span>
+                                <span class="tag">TypeScript</span>
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">Vite</span>
+                                <span class="tag">React Router</span>
+                                <span class="tag">HTML &amp; CSS</span>
+                                <span class="tag">Tailwind CSS</span>
+                                <span class="tag">Material UI</span>
+                                <span class="tag">Radix UI</span>
+                                <span class="tag">Headless UI</span>
+                                <span class="tag">Framer Motion</span>
+                                <span class="tag">Lucide</span>
+                            </div>
+                        </div>
+                        <div class="skill-group">
+                            <p class="skill-group-title">State, Forms &amp; APIs</p>
+                            <div class="tags">
+                                <span class="tag">Redux Toolkit</span>
+                                <span class="tag">RTK Query</span>
+                                <span class="tag">Zustand</span>
+                                <span class="tag">React Hook Form</span>
+                                <span class="tag">REST APIs</span>
+                                <span class="tag">WebSockets</span>
+                                <span class="tag">React Toastify</span>
+                            </div>
+                        </div>
+                        <div class="skill-group">
+                            <p class="skill-group-title">Cloud, Data &amp; Delivery</p>
+                            <div class="tags">
+                                <span class="tag">AWS Amplify</span>
+                                <span class="tag">AWS Rekognition Face Liveness</span>
+                                <span class="tag">Chart.js</span>
+                                <span class="tag">TanStack Table</span>
+                                <span class="tag">Docker</span>
+                                <span class="tag">Nginx</span>
+                                <span class="tag">AWS CodeBuild &amp; CodePipeline</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -236,7 +280,8 @@
                         <div>
                             <p class="eyebrow">Portfolio</p>
                             <h2 class="h2 section-title">Latest Projects</h2>
-                            <p class="section-text">Frontend work across e-commerce, corporate websites, and financial services.</p>
+                            <p class="section-text">Frontend work across e-commerce, corporate websites, and financial
+                                services.</p>
                         </div>
                         <a href="https://linkedin.com/in/echu-emmanuel-a7a659281" class="btn btn-secondary"
                             style="flex-shrink:0" target="_blank" rel="noopener noreferrer">View LinkedIn</a>
@@ -251,19 +296,24 @@
                                     loading="lazy">
                             </div>
                             <div class="card-content">
-                                <p class="card-tag" style="color:#be6882">E-commerce</p>
+                                <p class="card-tag" style="color:#2563eb">E-commerce</p>
                                 <h3 class="h3 card-title">Horizon Storefront</h3>
                                 <div class="project-details is-collapsed" id="horizon-details">
-                                    <p class="card-text card-description">A beauty storefront for hair, nail and accessory shopping, with search, promotions, product details, persistent cart and wishlist, appointments, loyalty, accounts and a customer gallery. Responsive navigation and motion bring its blush-toned editorial brand to life.</p>
-                                <!-- <p class="card-text"><strong>My contribution:</strong> Built a responsive branded footer with shop and explore links, social and contact details, payment badges and newsletter signup. Fixed wishlist hydration so saved items load after product cards mount without a server/client markup mismatch.</p> -->
-                                    <p class="card-text project-tech"><strong>Tech:</strong> Next.js, React, TypeScript, Tailwind CSS,
+                                    <p class="card-text card-description">A beauty storefront for hair, nail and
+                                        accessory shopping, with search, promotions, product details, persistent cart
+                                        and wishlist, appointments, loyalty, accounts and a customer gallery. Responsive
+                                        navigation and motion bring its blush-toned editorial brand to life.</p>
+                                    <!-- <p class="card-text project-tech"><strong>My contribution:</strong> Built a responsive branded footer with shop and explore links, contact details, social links, payment badges and newsletter signup. Fixed wishlist hydration by applying saved state after product cards mount, avoiding a server/client markup mismatch.</p> -->
+                                    <p class="card-text project-tech"><strong>Tech:</strong> Next.js, React, TypeScript,
+                                        Tailwind CSS,
                                         Zustand, Framer Motion, Radix UI and Lucide. <em>Newsletter signup is front-end
                                             only.</em></p>
                                 </div>
                                 <div class="card-actions">
-                                    <button class="description-toggle" type="button" data-description-toggle aria-controls="horizon-details" aria-expanded="false">Read more</button>
+                                    <button class="description-toggle" type="button" data-description-toggle
+                                        aria-controls="horizon-details" aria-expanded="false">Read more</button>
                                     <a href="https://onlinestorefrontier.netlify.app/" class="card-link"
-                                        style="color:#be6882" target="_blank" rel="noopener noreferrer">
+                                        style="color:#2563eb" target="_blank" rel="noopener noreferrer">
                                         Visit Site <ion-icon name="arrow-forward-outline"></ion-icon>
                                     </a>
                                 </div>
@@ -273,17 +323,22 @@
                     <li data-reveal="bottom" data-reveal-delay="0.1s">
                         <div class="project-card">
                             <div class="card-banner">
-                                <img src="./assets/images/advanztek.png" alt="Client website" loading="lazy">
+                                <img src="./assets/images/advanztek.png" alt="Advanztek corporate website preview" loading="lazy">
                             </div>
                             <div class="card-content">
                                 <p class="card-tag" style="color:#2563eb">Corporate Website</p>
                                 <h3 class="h3 card-title">Advanztek</h3>
                                 <div class="project-details is-collapsed" id="advanztek-details">
-                                    <p class="card-text card-description">A responsive corporate website for Advanztek, presenting the company's brand, services and business information in a polished layout. The experience makes company content easy to explore across desktop and mobile, with clear navigation and a consistent visual style.</p>
-                                    <p class="card-text project-tech"><strong>Tech:</strong> Next.js, React, TypeScript, Material UI (MUI) and Redux.</p>
+                                    <p class="card-text card-description">I built a responsive corporate website for Advanztek,
+                                        presenting the company's brand, services and business information in a polished
+                                        layout. The experience makes company content easy to explore across desktop and
+                                        mobile, with clear navigation and a consistent visual style.</p>
+                                    <p class="card-text project-tech"><strong>Tech:</strong> Next.js, React, TypeScript,
+                                        Material UI (MUI) and Redux.</p>
                                 </div>
                                 <div class="card-actions">
-                                    <button class="description-toggle" type="button" data-description-toggle aria-controls="advanztek-details" aria-expanded="false">Read more</button>
+                                    <button class="description-toggle" type="button" data-description-toggle
+                                        aria-controls="advanztek-details" aria-expanded="false">Read more</button>
                                     <a href="https://www.advanztek.com/" class="card-link" style="color:#2563eb"
                                         target="_blank" rel="noopener noreferrer">
                                         Visit Site <ion-icon name="arrow-forward-outline"></ion-icon>
@@ -302,11 +357,18 @@
                                 <p class="card-tag" style="color:#2563eb">Admin Dashboard</p>
                                 <h3 class="h3 card-title">Agency Banking Admin Dashboard</h3>
                                 <div class="project-details is-collapsed" id="admin-details">
-                                    <p class="card-text card-description">A responsive operations portal for agency banking teams, bringing onboarding, KYC, account and transaction management, complaints, reporting and user administration into one workspace. Includes approval workflows, authority-based access, MFA and session security.</p>
-                                    <p class="card-text project-tech"><strong>Tech:</strong> React 18, TypeScript 5, Vite 5, React Router 6, Redux Toolkit, RTK Query, Tailwind CSS 3 and Material UI 5.</p>
+                                    <p class="card-text card-description">A responsive operations portal for agency
+                                        banking teams, bringing onboarding, KYC, account and transaction management,
+                                        complaints, reporting and user administration into one workspace. Includes
+                                        approval workflows, authority-based access, MFA and session security.</p>
+                                    <!-- <p class="card-text project-tech"><strong>My contributions:</strong> Added account lockout visibility and authority-checked unlock flows, improved OTP input validation, and strengthened session handling and API error fallbacks.</p> -->
+                                    <p class="card-text project-tech"><strong>Tech:</strong> React 18, TypeScript 5,
+                                        Vite 5, React Router 6, Redux Toolkit, RTK Query, Tailwind CSS 3 and Material UI
+                                        5.</p>
                                 </div>
                                 <div class="card-actions">
-                                    <button class="description-toggle" type="button" data-description-toggle aria-controls="admin-details" aria-expanded="false">Read more</button>
+                                    <button class="description-toggle" type="button" data-description-toggle
+                                        aria-controls="admin-details" aria-expanded="false">Read more</button>
                                     <a href="https://stagingmfbibankingadmin.aggregatebusiness.net/" class="card-link"
                                         style="color:#2563eb">
                                         Visit Site <ion-icon name="arrow-forward-outline"></ion-icon>
@@ -324,12 +386,19 @@
                                 <p class="card-tag" style="color:#2563eb">Internet Banking</p>
                                 <h3 class="h3 card-title">Business Internet Banking</h3>
                                 <div class="project-details is-collapsed" id="business-details">
-                                    <p class="card-text card-description">A multi-tenant business banking platform for onboarding, transfers, bulk and scheduled payments, accounts, transaction limits, approvals and support. I implemented bulk-transfer and transaction-limit workflows, face-liveness verification, secure sessions, idempotent payments and real-time approval updates.</p>
-                                    <p class="card-text project-tech"><strong>Tech:</strong> React 18, TypeScript, Vite, React Router, Redux Toolkit, RTK Query, Tailwind CSS, Radix UI, AWS Amplify, Rekognition Face Liveness and WebSocket.</p>
+                                    <p class="card-text card-description">A multi-tenant business banking platform for
+                                        onboarding, transfers, bulk and scheduled payments, accounts, transaction
+                                        limits, approvals and support. I implemented bulk-transfer and transaction-limit
+                                        workflows, face-liveness verification, secure sessions, idempotent payments and
+                                        real-time approval updates.</p>
+                                    <p class="card-text project-tech"><strong>Tech:</strong> React 18, TypeScript, Vite,
+                                        React Router, Redux Toolkit, RTK Query, Tailwind CSS, Radix UI, AWS Amplify,
+                                        Rekognition Face Liveness and WebSocket.</p>
                                 </div>
                                 <div class="card-actions">
-                                    <button class="description-toggle" type="button" data-description-toggle aria-controls="business-details" aria-expanded="false">Read more</button>
-                                    <a href="https://fullrangeibankingbusiness.aggregatebusiness.net/" class="card-link"
+                                    <button class="description-toggle" type="button" data-description-toggle
+                                        aria-controls="business-details" aria-expanded="false">Read more</button>
+                                    <a href="https://internetbankingbusiness.bankofagriculture.com/" class="card-link"
                                         style="color:#2563eb">
                                         Visit Site <ion-icon name="arrow-forward-outline"></ion-icon>
                                     </a>
@@ -340,23 +409,29 @@
                     <li data-reveal="bottom">
                         <div class="project-card">
                             <div class="card-banner">
-                                <img src="./assets/images/personal.png" alt="Personal Banking Registration"
+                                <img src="./assets/images/personal.png" alt="Personal Internet Banking platform preview"
                                     loading="lazy">
                             </div>
                             <div class="card-content">
                                 <p class="card-tag" style="color:#2563eb">Internet Banking</p>
-                                <h3 class="h3 card-title">Personal Banking Registration</h3>
+                                <h3 class="h3 card-title">Personal Internet Banking</h3>
                                 <div class="project-details is-collapsed" id="personal-details">
-                                    <p class="card-text card-description">A multi-tenant internet banking platform with secure onboarding,
-                                        2FA and KYC, transfers and bill payments, card and beneficiary management, scheduled
-                                        payments, transaction history and customer support. Includes AWS Rekognition Face
-                                        Liveness, session protection, idempotency controls and tenant-specific branding.</p>
-                                    <p class="card-text project-tech"><strong>Tech:</strong> React 18, TypeScript, Vite, Tailwind CSS,
+                                    <p class="card-text card-description">Built and maintained a multi-tenant internet banking platform with
+                                        secure onboarding,
+                                        2FA and KYC, transfers and bill payments, card and beneficiary management,
+                                        scheduled
+                                        payments, transaction history and customer support. Includes AWS Rekognition
+                                        Face
+                                        Liveness, session protection, idempotency controls and tenant-specific branding.
+                                    </p>
+                                    <p class="card-text project-tech"><strong>Tech:</strong> React 18, TypeScript, Vite,
+                                        Tailwind CSS,
                                         Redux Toolkit, RTK Query, AWS Amplify and AWS Rekognition Face Liveness.</p>
                                 </div>
                                 <div class="card-actions">
-                                    <button class="description-toggle" type="button" data-description-toggle aria-controls="personal-details" aria-expanded="false">Read more</button>
-                                    <a href="https://fullrangeibanking.aggregatebusiness.net/" class="card-link"
+                                    <button class="description-toggle" type="button" data-description-toggle
+                                        aria-controls="personal-details" aria-expanded="false">Read more</button>
+                                    <a href="https://internetbanking.bankofagriculture.com" class="card-link"
                                         style="color:#2563eb">
                                         Visit Site <ion-icon name="arrow-forward-outline"></ion-icon>
                                     </a>
@@ -380,15 +455,32 @@
                         </div>
                         <p class="eyebrow">Get In Touch</p>
                         <h2 class="h2 section-title">Like what you see?<br>Let's build something.</h2>
-                        <p class="section-text">
-                            Whether it's a quick question, a freelance project or a full-time opportunity,
-                            my inbox is open. You can also reach me directly at
-                            <a href="mailto:echuemmanuel918@gmail.com">echuemmanuel918@gmail.com</a>
-                            or on <a href="tel:+2349039386110">0903 938 6110</a>.
-                        </p>
+                        <p class="section-text">I'm open to quick questions, freelance projects and full-time
+                            opportunities. Reach out directly by email or phone.</p>
+                        <div class="contact-methods" aria-label="Direct contact details">
+                            <a class="contact-method" href="mailto:echuemmanuel918@gmail.com">
+                                <span class="contact-method-icon"><ion-icon name="mail-outline"></ion-icon></span>
+                                <span class="contact-method-copy">
+                                    <span class="contact-method-label">Email</span>
+                                    <span class="contact-method-value">echuemmanuel918@gmail.com</span>
+                                </span>
+                            </a>
+                            <a class="contact-method" href="tel:+2349039386110">
+                                <span class="contact-method-icon"><ion-icon name="call-outline"></ion-icon></span>
+                                <span class="contact-method-copy">
+                                    <span class="contact-method-label">Phone</span>
+                                    <span class="contact-method-value">0903 938 6110</span>
+                                </span>
+                            </a>
+                        </div>
                     </div>
 
                     <div data-reveal="right">
+                        <div class="form-error" id="formError" role="alert" aria-live="polite">
+                            <p><span id="formErrorMessage">We couldn't send your message. Please try again, or </span>
+                                <a href="mailto:echuemmanuel918@gmail.com">email me directly</a>.
+                            </p>
+                        </div>
                         <form id="contactForm" name="contact" method="POST" data-netlify="true"
                             netlify-honeypot="bot-field" novalidate>
 
@@ -399,19 +491,22 @@
 
                             <div class="form-row">
                                 <div class="form-group">
+                                    <label class="visually-hidden" for="fName">Your name</label>
                                     <input type="text" id="fName" name="name" placeholder="Your name *" class="input"
-                                        autocomplete="name">
+                                        autocomplete="name" required aria-describedby="errName">
                                     <p class="err-msg" id="errName">Please enter your name.</p>
                                 </div>
                                 <div class="form-group">
+                                    <label class="visually-hidden" for="fEmail">Email address</label>
                                     <input type="email" id="fEmail" name="email" placeholder="Email address *"
-                                        class="input" autocomplete="email">
+                                        class="input" autocomplete="email" required aria-describedby="errEmail">
                                     <p class="err-msg" id="errEmail">Please enter a valid email.</p>
                                 </div>
                             </div>
                             <div class="form-group" style="margin-block-end:20px">
+                                <label class="visually-hidden" for="fMsg">Message</label>
                                 <textarea id="fMsg" name="message" placeholder="Tell me about your project *"
-                                    class="input"></textarea>
+                                    class="input" required aria-describedby="errMsg"></textarea>
                                 <p class="err-msg" id="errMsg">Please write a message.</p>
                             </div>
                             <button type="submit" class="btn btn-primary" id="submitBtn">
@@ -434,7 +529,7 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-inner">
-                <p>© 2026 Echu Emmanuel Ogar. Designed &amp; built with care.</p>
+                <p>© 2026 Echu Emmanuel Ogar. Designed &amp; built with care.❣️</p>
                 <ul class="social-list">
                     <li><a href="https://linkedin.com/in/echu-emmanuel-a7a659281" class="social-link" target="_blank"
                             rel="noopener noreferrer" aria-label="LinkedIn"><ion-icon
