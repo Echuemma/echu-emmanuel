@@ -4,6 +4,58 @@
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 
+/* Live Abuja clock: accent-colored analog face toggles to exact digital time. */
+const clockButton = $("#liveClock");
+const clockDisplay = $("#clockDisplay");
+const clockIcon = $("#clockIcon");
+const clockHourHand = $("#clockHourHand");
+const clockMinuteHand = $("#clockMinuteHand");
+let clockDigital = false;
+const abujaClockParts = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Africa/Lagos",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+const abujaDigitalTime = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Africa/Lagos",
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+});
+function updateClock() {
+  const now = new Date();
+  const parts = Object.fromEntries(
+    abujaClockParts.formatToParts(now).map(({ type, value }) => [type, value]),
+  );
+  const hour = Number(parts.hour);
+  const minute = Number(parts.minute);
+  const digitalTime = abujaDigitalTime.format(now).replace(/\s/g, "").toLowerCase();
+  clockHourHand.setAttribute("transform", `rotate(${(hour % 12 + minute / 60) * 30} 16 16)`);
+  clockMinuteHand.setAttribute("transform", `rotate(${minute * 6} 16 16)`);
+  clockIcon.hidden = clockDigital;
+  clockDisplay.hidden = !clockDigital;
+  clockDisplay.textContent = digitalTime;
+  clockDisplay.dateTime = now.toISOString();
+  clockButton.classList.toggle("is-digital", clockDigital);
+  clockButton.title = clockDigital ? "Show clock face" : "Show digital time";
+  clockButton.setAttribute(
+    "aria-label",
+    clockDigital
+      ? `Abuja time is ${digitalTime}. Show clock face.`
+      : `Abuja time is ${digitalTime}. Show digital time.`,
+  );
+}
+clockButton.addEventListener("click", () => {
+  clockDigital = !clockDigital;
+  updateClock();
+});
+function scheduleClockUpdate() {
+  updateClock();
+  window.setTimeout(scheduleClockUpdate, 60_000 - (Date.now() % 60_000) + 100);
+}
+scheduleClockUpdate();
+
 /* ── Dark Mode ── */
 const html = document.documentElement;
 const tBtn = $("#themeToggle");

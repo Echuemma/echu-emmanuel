@@ -355,6 +355,66 @@ body.no-scroll {
     gap: 12px
 }
 
+.live-clock {
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    height: 40px;
+    padding-inline: 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--rpill);
+    background: var(--accent-a10);
+    color: var(--accent);
+    font-size: 1.3rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    transition: var(--t1);
+}
+
+.live-clock.is-digital {
+    font-weight: 700;
+}
+
+.clock-icon {
+    display: block;
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.clock-icon[hidden],
+.live-clock time[hidden] {
+    display: none;
+}
+
+.clock-hour-hand {
+    stroke-width: 2.3;
+}
+
+.clock-ticks {
+    stroke-width: 1.3;
+    opacity: .65;
+}
+
+.clock-center {
+    fill: currentColor;
+    stroke: none;
+}
+
+.live-clock:hover {
+    border-color: var(--accent-a25);
+    transform: translateY(-2px);
+}
+
+.live-clock:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
 /* Navbar (mobile slide-in) */
 .navbar {
     position: fixed;
@@ -840,6 +900,41 @@ body.no-scroll {
     gap: 8px;
 }
 
+.skills-panel.revealed .tag {
+    animation: skill-brick-drop .55s var(--ease) both;
+}
+
+.skill-group .tag:nth-child(1) { animation-delay: 0ms; }
+.skill-group .tag:nth-child(2) { animation-delay: 35ms; }
+.skill-group .tag:nth-child(3) { animation-delay: 70ms; }
+.skill-group .tag:nth-child(4) { animation-delay: 105ms; }
+.skill-group .tag:nth-child(5) { animation-delay: 140ms; }
+.skill-group .tag:nth-child(6) { animation-delay: 175ms; }
+.skill-group .tag:nth-child(7) { animation-delay: 210ms; }
+.skill-group .tag:nth-child(8) { animation-delay: 245ms; }
+.skill-group .tag:nth-child(9) { animation-delay: 280ms; }
+.skill-group .tag:nth-child(10) { animation-delay: 315ms; }
+.skill-group .tag:nth-child(11) { animation-delay: 350ms; }
+.skill-group .tag:nth-child(12) { animation-delay: 385ms; }
+.skill-group .tag:nth-child(13) { animation-delay: 420ms; }
+
+@keyframes skill-brick-drop {
+    0% {
+        opacity: 0;
+        transform: translateY(-18px) rotate(-3deg) scale(.96);
+    }
+
+    72% {
+        opacity: 1;
+        transform: translateY(2px) rotate(1deg) scale(1.01);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0) scale(1);
+    }
+}
+
 .tag {
     font-size: 1.35rem;
     font-weight: 500;
@@ -1244,15 +1339,21 @@ textarea.input {
 
 .footer-inner {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    justify-content: space-between;
     align-items: center;
-    gap: 16px;
-    text-align: center
+    gap: 12px;
+    text-align: left
 }
 
 .footer p {
-    font-size: 1.35rem;
+    flex: 1;
+    font-size: 1.2rem;
     color: var(--txt-muted)
+}
+
+.footer .social-list {
+    flex-shrink: 0;
 }
 
 /* ── RESPONSIVE ── */
@@ -1370,6 +1471,10 @@ textarea.input {
 
 /* Reduced motion */
 @media(prefers-reduced-motion:reduce) {
+
+    .skills-panel.revealed .tag {
+        animation: none !important;
+    }
 
     *,
     *::before,
